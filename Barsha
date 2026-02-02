@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Special Question</title>
+    <style>
+        body {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            background-color: #ffeef8;
+            font-family: 'Arial', sans-serif;
+            overflow: hidden;
+            text-align: center;
+        }
+        h1 { color: #d63384; }
+        .buttons { position: relative; width: 100%; height: 300px; }
+        button {
+            padding: 15px 30px;
+            font-size: 1.2rem;
+            border-radius: 10px;
+            border: none;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+        #yesBtn { background-color: #ff4d6d; color: white; }
+        #noBtn {
+            background-color: #adb5bd;
+            color: white;
+            position: absolute;
+            left: 60%;
+            top: 50%;
+        }
+        #poem-page { display: none; padding: 20px; }
+        .poem-text {
+            font-style: italic;
+            white-space: pre-line;
+            line-height: 1.6;
+            color: #5a002e;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="question-page">
+        <h1>Emilie, can you be my valentine? 💖</h1>
+        <div class="buttons">
+            <button id="yesBtn" onclick="showPoem()">Yes!</button>
+            <button id="noBtn">No</button>
+        </div>
+    </div>
+
+    <div id="poem-page">
+        <h1>Yay! ❤️</h1>
+        <p class="poem-text">
+            Roses are red, 
+            Violets are blue,
+            The world is much brighter,
+            Whenever I'm with you.
+            
+            [Add your custom lines here!]
+        </p>
+    </div>
+
+    <script>
+        const noBtn = document.getElementById('noBtn');
+        const buffer = 100; // The 100-pixel "force field"
+
+        document.addEventListener('mousemove', (e) => {
+            const rect = noBtn.getBoundingClientRect();
+            const btnCenterX = rect.left + rect.width / 2;
+            const btnCenterY = rect.top + rect.height / 2;
+
+            // Calculate distance between cursor and button center
+            const distance = Math.sqrt(Math.pow(e.clientX - btnCenterX, 2) + Math.pow(e.clientY - btnCenterY, 2));
+
+            // If cursor is within 100px, move the button
+            if (distance < buffer) {
+                const newX = Math.random() * (window.innerWidth - rect.width);
+                const newY = Math.random() * (window.innerHeight - rect.height);
+                noBtn.style.left = newX + 'px';
+                noBtn.style.top = newY + 'px';
+            }
+        });
+
+        function showPoem() {
+            document.getElementById('question-page').style.display = 'none';
+            document.getElementById('poem-page').style.display = 'block';
+        }
+    </script>
+</body>
+</html>
